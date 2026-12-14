@@ -7,7 +7,7 @@ await build({
   outfile: "dist/cli.cjs",
   bundle: true,
   platform: "node",
-  target: "node22",
+  target: "node26",
   format: "cjs",
   packages: "external",
   logLevel: "info",
@@ -32,7 +32,7 @@ await fs.writeFile(
       version: pkg.version,
       description: pkg.description,
       license: pkg.license,
-      engines: { node: ">=22" },
+      engines: { node: ">=26 <27" },
       bin: pkg.bin,
       dependencies: Object.fromEntries(
         Object.entries(pkg.dependencies).filter(

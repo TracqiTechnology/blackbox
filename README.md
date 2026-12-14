@@ -151,7 +151,7 @@ You can run `npm run blackbox -- mcp` to let an agent check collection status, l
 
 ## Local setup
 
-Use Node.js 22 or newer. From the checkout:
+Use Node.js 26 (`.nvmrc`). From the checkout:
 
 ```sh
 npm install

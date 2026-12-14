@@ -38,7 +38,7 @@ Sign in, open Settings, add repositories, invite members, and select the assesso
 
 ## Connect a developer machine
 
-Build the installable artifact with `npm run pack:connector`, distribute the resulting `dist/blackbox-connector-*.tgz`, and install with Node 22+:
+Build the installable artifact with `npm run pack:connector`, distribute the resulting `dist/blackbox-connector-*.tgz`, and install with Node 26:
 
 ```sh
 npm install -g /path/to/blackbox-connector-0.4.0.tgz
