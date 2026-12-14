@@ -2,6 +2,9 @@
   "name": "blackbox",
   "version": "0.4.0",
   "private": true,
+  "engines": {
+    "node": ">=26 <27"
+  },
   "description": "The mission's flight recorder — token-efficiency analytics across mixed agent fleets",
   "scripts": {
     "dev": "next dev --turbopack --hostname 127.0.0.1 -p 4002",

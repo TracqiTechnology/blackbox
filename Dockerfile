@@ -1,11 +1,11 @@
-FROM node:22-bookworm-slim AS build
+FROM node:26-bookworm-slim AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npm run build:cli && npm run build
 
-FROM node:22-bookworm-slim
+FROM node:26-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production BLACKBOX_MODE=team BLACKBOX_STORE_DB=/data/blackbox.db BLACKBOX_CONFIG=/data/config.yaml
 COPY --from=build /app/package*.json ./
