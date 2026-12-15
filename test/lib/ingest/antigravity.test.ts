@@ -264,8 +264,8 @@ describe("antigravity pricing", () => {
     clearPricingCache();
     expect(ratesFor("gemini-3.8-flash")).toMatchObject({ input_per_m: 0.75, output_per_m: 3.75, cache_read_per_m: 0.075 });
     expect(ratesFor("gemini-4-neon")).toMatchObject({ input_per_m: 3, output_per_m: 15, cache_read_per_m: 0.15 });
-    expect(ratesFor("gemini-4-carbon")).toMatchObject({ input_per_m: 2, output_per_m: 10, cache_read_per_m: 0.1 });
-    expect(ratesFor("gemini-4-argon")).toMatchObject({ input_per_m: 2, output_per_m: 10, cache_read_per_m: 0.1 });
+    expect(ratesFor("gemini-4-carbon")).toMatchObject({ input_per_m: 4, output_per_m: 20, cache_read_per_m: 0.2 });
+    expect(ratesFor("gemini-4-argon")).toMatchObject({ input_per_m: 4, output_per_m: 20, cache_read_per_m: 0.2 });
     expect(ratesFor("gemini-4-hydrogen")).toMatchObject({ input_per_m: 1.5, output_per_m: 7.5, cache_read_per_m: 0.075 });
   });
 
