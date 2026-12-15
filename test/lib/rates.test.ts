@@ -34,7 +34,7 @@ describe("ratesFor (yaml)", () => {
     expect(opus.cache_read_per_m).toBe(0.5); // cached_input_per_m normalized
 
     const mini = ratesFor("gpt-5.4-mini-2026-01");
-    expect(mini.input_per_m).toBe(0.85);
+    expect(mini.input_per_m).toBe(0.75);
 
     // longest prefix: gpt-5.3-codex-spark beats gpt-5.3-codex
     const spark = ratesFor("gpt-5.3-codex-spark-xl");

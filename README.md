@@ -227,7 +227,7 @@ Applying a rate change adds a dated entry so historical usage keeps its applicab
 
 ## Design
 
-The dashboard is a dark flight-recorder terminal: near-black surfaces, 1px hairline borders, JetBrains Mono throughout, small uppercase letter-spaced section labels, and color reserved for data. The [design system](docs/design/system/README.md) has the usage rules, every token with a usage note, and a guideline and static preview for each dashboard component. Tokens are CSS custom properties in [`src/app/globals.css`](src/app/globals.css), named as in [`tokens.json`](docs/design/system/tokens.json); use a variable rather than a literal color. Component styles are in [`src/app/efficiency.css`](src/app/efficiency.css).
+The dashboard is a dark flight-recorder terminal: near-black surfaces, 1px hairline borders, JetBrains Mono throughout, small uppercase letter-spaced section labels, and color reserved for data. The [design system](docs/design-system/README.md) has the usage rules, every token with a usage note, and a guideline and static preview for each dashboard component. Tokens are CSS custom properties in [`src/app/globals.css`](src/app/globals.css), named as in [`tokens.json`](docs/design-system/tokens.json); use a variable rather than a literal color. Component styles are in [`src/app/efficiency.css`](src/app/efficiency.css).
 
 Chart colors carry meaning, so keep them when you add a view: `--series-merged` (blue) for merged spend, `--series-trend` (the same blue) for the cost trend, `--series-unmerged` (amber) for closed-unmerged spend, `--series-work` (green) for work units delivered, and `--size-1` to `--size-7` for task-size buckets. Show an unknown value as `—` or a gap, never as zero.
 
