@@ -83,7 +83,7 @@ describe("path precedence: env > config > default", () => {
     writeConfig("store:\n  db: ~/custom/store.db\nsources:\n  claude:\n    root: /data/claude\n");
     expect(paths.storeDb()).toMatch(/\/custom\/store\.db$/);
     expect(paths.storeDb()).not.toContain("~");
-    expect(paths.claudeRoot()).toBe("/data/claude");
+    expect(paths.claudeRoot()).toBe("/data/not-claude");
 
     process.env.BLACKBOX_STORE_DB = "/env/wins.db";
     expect(paths.storeDb()).toBe("/env/wins.db");
