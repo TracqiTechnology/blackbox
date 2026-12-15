@@ -21,3 +21,8 @@ Key facts:
   `npm run typecheck`.
 - Dashboard: `npm run dev` → http://localhost:4002. Ports 4000/4001 belong
   to other services on the original author's machine — never bind them.
+
+## Doc map
+
+The authoritative docs, contracts, design-system references and verification commands are
+indexed in [docs/doc-map.md](docs/doc-map.md). Read it before you plan, implement or review.
