@@ -17,7 +17,7 @@ this file before they plan, implement or review.
 | Design handoffs and parity references | [design/efficiency-handoff.md](design/efficiency-handoff.md), [design/efficiency-reference.dc.html](design/efficiency-reference.dc.html) | The efficiency homepage handoff and its reference |
 | Testing guide | none | No testing guide. vitest, config in `vitest.config.ts` (fixed `TZ=UTC`, `test/**/*.test.ts(x)`); tests use temporary databases and never touch real ones ([../README.md](../README.md#development)) |
 | Fast loop (build or typecheck, targeted tests, lint) | `npm run typecheck && npm test` | 5 s and 12 s (79 files, 633 tests), all pass on `master` with Node 26 (`.nvmrc`). One file: `npx vitest run test/lib/deliveries/<file>.test.ts`. Lint: `npm run lint` (7 s, clean) |
-| Full gate | `npm run typecheck && npm run lint && npm test && npm run build` | All four pass on `master`; `build` takes 14 s. The repository has no CI workflow, so this is the only gate. Needs `npm ci` first (16 s) |
+| Full gate | `npm run typecheck && npm run lint && npm test && npm run build` | All four pass on `master`; `build` takes 14 s. Needs `npm ci` first (16 s). CI ([ci.yml](../.github/workflows/ci.yml)) runs the same steps on `ubuntu-latest` with Node from `.nvmrc`, and reports one `ci-ok` check for the whole workflow |
 | Architecture and fitness checks | none | |
 | Mutation tool | none | |
 | Bug-fix revert check | Revert the production change in a throwaway worktree | The new test must fail: `npx vitest run <file>` |

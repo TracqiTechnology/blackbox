@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { tmpDir } from "../../helpers/tmp";
+import { tmpDirOutsideScratch } from "../../helpers/tmp";
 import { clearConfigCache } from "@/lib/config";
 import { clearPointsCache } from "@/lib/points";
 import { discoverRepos, scan } from "@/lib/ingest/git";
@@ -12,7 +12,7 @@ let tmp: { dir: string; cleanup: () => void };
 let store: string;
 
 beforeEach(() => {
-  tmp = tmpDir("git-scan");
+  tmp = tmpDirOutsideScratch("git-scan");
   store = path.join(tmp.dir, "store.db");
 });
 
