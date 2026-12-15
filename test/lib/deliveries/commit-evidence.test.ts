@@ -12,7 +12,7 @@ for(const [sha,id] of [[SYNC_RACE,'github:875826121:1919'],[SIGN_OUT,'github:770
 const created=new Map([['github:875826121:1919',Date.parse('2026-10-16T16:20:03Z')]]);
 
 let seq=0;
-const base=(extra:object)=>({sessionId:SESSION,gitBranch:STALE,cwd:'/Volumes/dev-storage/Developer/Repositories/StudioProjects/OBD2',uuid:`u${++seq}`,timestamp:'2026-10-16T16:00:00Z',...extra});
+const base=(extra:object)=>({sessionId:SESSION,gitBranch:STALE,cwd:'/work/repos/OBD2',uuid:`u${++seq}`,timestamp:'2026-10-16T16:00:00Z',...extra});
 const request=(id:string,extra:object={})=>base({type:'assistant',message:{id:`msg_${id}`,content:[{type:'text',text:'Working on it.'}]},requestId:`req_${id}`,...extra});
 const bash=(callId:string,command:string,extra:object={})=>base({type:'assistant',message:{id:`msg_${callId}`,content:[{type:'tool_use',id:callId,name:'Bash',input:{command}}]},requestId:`req_${callId}`,...extra});
 const result=(callId:string,text:string,extra:object={})=>base({type:'user',message:{content:[{type:'tool_result',tool_use_id:callId,content:text}]},...extra});

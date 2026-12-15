@@ -1,12 +1,13 @@
 /** Read-only GitHub/local-git reconciliation. No estimates or worktree changes. */
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { withStore } from '../src/lib/store';
 import { deliveryId, type PullRequestSnapshot } from '../src/lib/deliveries/types';
 const out=process.argv[2];if(!out)throw new Error('provide output directory');fs.mkdirSync(out,{recursive:true,mode:0o700});
-const inventory=JSON.parse(fs.readFileSync('/Users/kaleb/.blackbox/backfills/pr-repository-inventory.json','utf8')) as {project:string;root:string;origin:string}[];
+const inventory=JSON.parse(fs.readFileSync(path.join(process.env.BLACKBOX_HOME??path.join(os.homedir(),'.blackbox'),'backfills','pr-repository-inventory.json'),'utf8')) as {project:string;root:string;origin:string}[];
 const frozenUnits=path.join(out,'units.json');
 const units=(fs.existsSync(frozenUnits)?JSON.parse(fs.readFileSync(frozenUnits,'utf8')):withStore(db=>db.prepare("SELECT id,project,ref,title,points,delivered_at FROM work_units WHERE source='git' ORDER BY delivered_at DESC").all())) as {id:number;project:string;ref:string;title:string;points:number;delivered_at:string}[];
 if(!fs.existsSync(frozenUnits))fs.writeFileSync(frozenUnits,JSON.stringify(units),{mode:0o600});
