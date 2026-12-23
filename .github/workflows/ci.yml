@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # to find what an earlier run passed
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -36,20 +37,14 @@ jobs:
       - name: Isolate from machine state
         run: echo "BLACKBOX_HOME=$RUNNER_TEMP/blackbox-home" >> "$GITHUB_ENV"
       - run: npm ci
-      - run: npm run typecheck
       - run: npm run lint
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          enable-cache: false
-      # The tests that reach the change since the pull request's base, or since the commit before a
-      # push. Without a commit to compare with, or when Skyhook cannot tell, all of them run.
-      - name: Test what the change needs
-        env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: |
-          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then what=(--base "$BASE"); else what=(--all); fi
-          uvx --from git+https://github.com/TracqiTechnology/Skyhook@v0.7.1 skyhook affected "${what[@]}" --run
+        if: github.event_name == 'pull_request'
+      # The type check and the tests that reach the change, once: the push that lands a pull request
+      # leaves out what passed there. All of them run when Skyhook can't tell.
+      - name: Check what the change needs
+        uses: TracqiTechnology/Skyhook/affected@v0
       - run: npm run build
+        if: github.event_name == 'pull_request'
 
   # One stable check name for branch protection, whatever the jobs above become.
   ci-ok:
