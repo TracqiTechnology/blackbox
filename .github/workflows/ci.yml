@@ -24,6 +24,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0 # skyhook compares with the base
       # .nvmrc is 26, and package.json engines pin >=26 <27.
       - uses: actions/setup-node@v7
         with:
@@ -37,7 +38,17 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm test
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      # The tests that reach the change since the pull request's base, or since the commit before a
+      # push. Without a commit to compare with, or when Skyhook cannot tell, all of them run.
+      - name: Test what the change needs
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then what=(--base "$BASE"); else what=(--all); fi
+          uvx --from git+https://github.com/TracqiTechnology/Skyhook@v0.7.1 skyhook affected "${what[@]}" --run
       - run: npm run build
 
   # One stable check name for branch protection, whatever the jobs above become.
